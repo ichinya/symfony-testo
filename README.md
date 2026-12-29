@@ -1,18 +1,22 @@
 # Symfony Testo
 
-Private preview **0.1.0** for testing Symfony applications with [Testo](https://php-testo.github.io/).
+Test Symfony applications with [Testo](https://php-testo.github.io/).
 Use the standard Testo runner and assertions with a fresh Symfony kernel per test.
 The bridge works without PHPUnit or Laravel.
 
-## Install in a trial project
+## Installation
 
-Requires PHP 8.2+, Symfony 7.4 or 8.x, and Testo ^0.10.63.
-The package currently lives in a private Git repository. The developer or CI account
-needs read access. From your application root, run
+Requires PHP 8.2+, Symfony 7.4 or 8.x, and Testo `^0.10.63`.
+Install the [Packagist package](https://packagist.org/packages/ichinya/symfony-testo)
+as a development dependency from your application root.
 
 ```sh
-composer config repositories.symfony-testo vcs git@github.com:ichinya/symfony-testo.git
-composer require --dev ichinya/symfony-testo:0.1.0
+composer require --dev ichinya/symfony-testo
+```
+
+For a new Testo setup, initialize the configuration once.
+
+```sh
 php vendor/bin/symfony-testo init
 ```
 
@@ -137,6 +141,10 @@ php vendor/bin/symfony-testo init
 php vendor/bin/testo run
 ```
 
-The [minimal example](examples/minimal) installs the local package through a Composer
-path repository. The main test suite also exercises optional integrations. CI runs
-both suites. This preview has no public distribution or automatic publishing workflow.
+The [minimal example](https://github.com/ichinya/symfony-testo/tree/main/examples/minimal)
+installs the local package through a Composer path repository. The main test suite
+also exercises optional integrations. CI runs both suites.
+
+## License
+
+Symfony Testo is available under the [BSD 3-Clause License](LICENSE) from version 0.1.1.

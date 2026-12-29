@@ -2,7 +2,12 @@
     "name": "ichinya/symfony-testo",
     "description": "Testo kernel and HTTP tests for Symfony applications",
     "type": "library",
-    "license": "proprietary",
+    "license": "BSD-3-Clause",
+    "keywords": ["symfony", "testo", "testing", "browser-kit", "functional-testing"],
+    "support": {
+        "issues": "https://github.com/ichinya/symfony-testo/issues",
+        "source": "https://github.com/ichinya/symfony-testo"
+    },
     "require": {
         "php": "^8.2",
         "symfony/browser-kit": "^7.4 || ^8.0",

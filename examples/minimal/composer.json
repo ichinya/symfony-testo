@@ -2,7 +2,7 @@
     "name": "ichinya/symfony-testo-example",
     "description": "An independent consumer with only the required test dependencies",
     "type": "project",
-    "license": "proprietary",
+    "license": "BSD-3-Clause",
     "repositories": [
         {
             "type": "path",
