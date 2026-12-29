@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\Dotenv\Dotenv;
+use Testo\Application\Config\ApplicationConfig;
+use Testo\Application\Config\SuiteConfig;
+use Testo\Convention\NamingConventionPlugin;
+
+$_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
+
+if (is_file(__DIR__.'/tests/bootstrap.php')) {
+    require_once __DIR__.'/tests/bootstrap.php';
+} elseif (is_file(__DIR__.'/.env') && class_exists(Dotenv::class)) {
+    (new Dotenv())->bootEnv(__DIR__.'/.env');
+}
+
+return new ApplicationConfig(suites: [
+    new SuiteConfig(
+        name: 'Application',
+        location: [__DIR__.'/tests'],
+        plugins: [new NamingConventionPlugin()],
+    ),
+]);

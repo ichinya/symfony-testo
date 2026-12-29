@@ -1,0 +1,26 @@
+{
+    "name": "ichinya/symfony-testo-example",
+    "description": "An independent consumer with only the required test dependencies",
+    "type": "project",
+    "license": "proprietary",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "ichinya/symfony-testo": "dev-main"
+                }
+            }
+        }
+    ],
+    "require-dev": {
+        "ichinya/symfony-testo": "dev-main"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

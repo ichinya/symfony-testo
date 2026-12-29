@@ -1,0 +1,35 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (array_slice($argv, 1) !== ['init']) {
+    fwrite(STDERR, "Usage: vendor/bin/symfony-testo init\n");
+    exit(2);
+}
+
+$target = getcwd().'/testo.php';
+if (file_exists($target) || is_link($target)) {
+    fwrite(STDERR, "Existing testo.php was left unchanged.\n");
+    exit(1);
+}
+
+if (!is_dir('tests') && !mkdir('tests')) {
+    fwrite(STDERR, "Cannot create the tests directory.\n");
+    exit(1);
+}
+
+$template = file_get_contents(__DIR__.'/../resources/testo.php.dist');
+if ($template === false || !($file = fopen($target, 'xb'))) {
+    fwrite(STDERR, "Cannot create testo.php.\n");
+    exit(1);
+}
+
+$written = fwrite($file, $template);
+if (!fclose($file) || $written !== strlen($template)) {
+    unlink($target);
+    fwrite(STDERR, "Cannot finish writing testo.php.\n");
+    exit(1);
+}
+
+fwrite(STDOUT, "Created testo.php. Review the test environment and run vendor/bin/testo run.\n");

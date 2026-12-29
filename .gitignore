@@ -1,0 +1,14 @@
+/vendor/
+/composer.lock
+/var/
+/runtime/
+/.env*
+/auth.json
+/.idea/
+/.vscode/
+*.pem
+*.key
+examples/minimal/vendor/
+examples/minimal/var/
+examples/minimal/testo.php
+examples/minimal/composer.lock

@@ -1,0 +1,48 @@
+{
+    "name": "ichinya/symfony-testo",
+    "description": "Testo kernel and HTTP tests for Symfony applications",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "symfony/browser-kit": "^7.4 || ^8.0",
+        "symfony/console": "^7.4 || ^8.0",
+        "symfony/dependency-injection": "^7.4 || ^8.0",
+        "symfony/framework-bundle": "^7.4 || ^8.0",
+        "symfony/http-foundation": "^7.4 || ^8.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "testo/testo": "^0.10.63"
+    },
+    "require-dev": {
+        "ext-pdo_sqlite": "*",
+        "doctrine/dbal": "^4.3",
+        "doctrine/orm": "^3.6",
+        "symfony/cache": "^7.4 || ^8.0",
+        "symfony/messenger": "^7.4 || ^8.0",
+        "symfony/security-bundle": "^7.4 || ^8.0"
+    },
+    "suggest": {
+        "doctrine/orm": "For RefreshDatabase with ORM 3, DBAL 4 and in-memory SQLite",
+        "symfony/messenger": "For inspecting messages sent to an in-memory transport",
+        "symfony/security-bundle": "For KernelBrowser::loginUser() on a stateful firewall"
+    },
+    "autoload": {
+        "psr-4": {
+            "SymfonyTesto\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SymfonyTesto\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/symfony-testo"
+    ],
+    "scripts": {
+        "test": "testo run"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
